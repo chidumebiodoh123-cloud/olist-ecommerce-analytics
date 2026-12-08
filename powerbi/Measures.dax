@@ -1,0 +1,66 @@
+// DAX measures for the Olist model. Create them in a table called "_Measures" (Home > Enter data > blank table named _Measures), then New measure.
+// Rules: Revenue is an ORDER-level measure (use with date, customer state, delivery visuals).
+//        Item Revenue is an ITEM-level measure (use with category and seller visuals). Their totals must match (see validation_targets.json).
+// UNTESTED in Power BI Desktop by the author of this kit: validate every measure against validation_targets.json before publishing.
+
+Revenue Orders = CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_revenue_order] = 1 )
+
+Revenue = CALCULATE ( SUM ( fact_orders[items_value] ), fact_orders[is_revenue_order] = 1 )
+
+Freight = CALCULATE ( SUM ( fact_orders[freight_value] ), fact_orders[is_revenue_order] = 1 )
+
+Customers = CALCULATE ( DISTINCTCOUNT ( fact_orders[customer_unique_id] ), fact_orders[is_revenue_order] = 1 )
+
+Average Order Value = DIVIDE ( [Revenue], [Revenue Orders] )
+
+Freight % of Gross = DIVIDE ( [Freight], [Revenue] + [Freight] )
+
+Item Revenue = CALCULATE ( SUM ( fact_order_items[price] ), fact_orders[is_revenue_order] = 1 )
+
+Items per Order =
+DIVIDE ( CALCULATE ( COUNTROWS ( fact_order_items ), fact_orders[is_revenue_order] = 1 ), [Revenue Orders] )
+
+Category Share % = DIVIDE ( [Item Revenue], CALCULATE ( [Item Revenue], REMOVEFILTERS ( dim_product ) ) )
+
+Cancellation Rate =
+DIVIDE ( CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[order_status] = "canceled" ), COUNTROWS ( fact_orders ) )
+
+Avg Delivery Days =
+CALCULATE ( AVERAGE ( fact_orders[delivery_days] ), fact_orders[delivery_valid] = 1, fact_orders[is_revenue_order] = 1 )
+
+On-Time Rate =
+1 - CALCULATE ( AVERAGE ( fact_orders[is_late] ), fact_orders[delivery_valid] = 1, fact_orders[is_revenue_order] = 1 )
+
+Avg Review Score = CALCULATE ( AVERAGE ( fact_orders[review_score] ), fact_orders[is_revenue_order] = 1 )
+
+// Blank scores must be excluded explicitly: in DAX a blank compares as 0, so "<= 2" alone would count unreviewed orders.
+% 1-2 Star =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_revenue_order] = 1, fact_orders[review_score] >= 1, fact_orders[review_score] <= 2 ),
+    CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_revenue_order] = 1, fact_orders[review_score] >= 1 )
+)
+
+Repeat Customer Rate =
+VAR Buyers =
+    CALCULATETABLE ( VALUES ( fact_orders[customer_unique_id] ), fact_orders[is_revenue_order] = 1 )
+VAR WithOrders =
+    ADDCOLUMNS ( Buyers, "@Orders", CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_revenue_order] = 1 ) )
+RETURN
+    DIVIDE ( COUNTROWS ( FILTER ( WithOrders, [@Orders] > 1 ) ), COUNTROWS ( WithOrders ) )
+
+// Time intelligence needs dim_date marked as the date table (Table tools > Mark as date table > full_date).
+Revenue Prev Month = CALCULATE ( [Revenue], DATEADD ( dim_date[full_date], -1, MONTH ) )
+
+Revenue MoM % = DIVIDE ( [Revenue] - [Revenue Prev Month], [Revenue Prev Month] )
+
+Revenue Prev Year = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[full_date] ) )
+
+Revenue YoY % = DIVIDE ( [Revenue] - [Revenue Prev Year], [Revenue Prev Year] )
+
+Revenue YTD = TOTALYTD ( [Revenue], dim_date[full_date] )
+
+// Late deliveries (orders delivered after the estimated date)
+Late Delivery Rate = 1 - [On-Time Rate]
+
+Orders Delivered Valid =
+CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[delivery_valid] = 1, fact_orders[is_revenue_order] = 1 )

@@ -1,0 +1,67 @@
+table dim_seller
+	lineageTag: df30285c-4a71-4e18-be86-7b79cd1b012e
+
+	column seller_id
+		dataType: string
+		lineageTag: df188653-f9e6-4825-95c4-01978d36d30b
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_zip_prefix
+		dataType: string
+		lineageTag: bd2a0be2-b53f-442c-9839-2a0d12eb1f31
+		summarizeBy: none
+		sourceColumn: seller_zip_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city_raw
+		dataType: string
+		lineageTag: e7b80096-716b-4b66-8b06-8325aaa884f1
+		summarizeBy: none
+		sourceColumn: seller_city_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: 146eda1e-268e-4f14-bfc9-41dd65eb900a
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: f45b5da5-c1f0-4d7e-9a7f-4c02d7d592f1
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_was_cleaned
+		dataType: int64
+		formatString: 0
+		lineageTag: 50acd636-63c0-4712-ba27-e01834e3514b
+		summarizeBy: none
+		sourceColumn: city_was_cleaned
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_seller = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_seller.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"seller_id", type text}, {"seller_zip_prefix", type text}, {"seller_city_raw", type text},
+				        {"seller_city", type text}, {"seller_state", type text}, {"city_was_cleaned", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

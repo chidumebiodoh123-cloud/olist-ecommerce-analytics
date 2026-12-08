@@ -1,0 +1,83 @@
+table fact_reviews
+	lineageTag: 18719711-2523-4c98-a8a1-a4794cbaea0b
+
+	column review_id
+		dataType: string
+		lineageTag: be38d23e-f844-4bd1-abbb-063690d9b852
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 682a5f27-11bc-43ba-be1c-5c14fb4cf651
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 439c8ae4-1b26-428c-bf9f-18867af6ead3
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_comment
+		dataType: int64
+		formatString: 0
+		lineageTag: cc1d3f89-e60b-41c5-a29d-633a8d147e8c
+		summarizeBy: sum
+		sourceColumn: has_comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column creation_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 810b0f3f-93c7-42ed-9b3e-f1acc07be54d
+		summarizeBy: none
+		sourceColumn: creation_date
+
+		variation Variation
+			isDefault
+			relationship: f7098b4d-76ad-44a9-8ad5-19dccacbfe4c
+			defaultHierarchy: LocalDateTable_4c8d87ac-0656-42b8-9507-b14397c4cf21.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column answer_ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7fff1aca-9382-4f7f-927f-3f8be0015317
+		summarizeBy: none
+		sourceColumn: answer_ts
+
+		variation Variation
+			isDefault
+			relationship: eb18f995-e138-4d0a-a238-56752142d338
+			defaultHierarchy: LocalDateTable_62d5dbc5-e4ed-4d1a-b5ed-e09e35108a45.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_reviews = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_reviews.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Slim = Table.RemoveColumns(Promoted, {"comment_title", "comment_message"}),
+				    Typed = Table.TransformColumnTypes(Slim, {{"review_id", type text}, {"order_id", type text}, {"review_score", Int64.Type}, {"has_comment", Int64.Type},
+				        {"creation_date", type date}, {"answer_ts", type datetime}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

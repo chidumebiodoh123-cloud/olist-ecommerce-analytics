@@ -1,0 +1,124 @@
+table dim_product
+	lineageTag: 31422f89-81bd-4cd3-b738-515e4bcf8714
+
+	column product_id
+		dataType: string
+		lineageTag: c38f2f1f-d9f8-451c-9622-94e594c7e6b0
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_pt
+		dataType: string
+		lineageTag: e42b709f-d131-403f-a9ef-4e7029da3935
+		summarizeBy: none
+		sourceColumn: category_pt
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_en
+		dataType: string
+		lineageTag: 49ba94bd-29a6-4315-a332-b5794878be9d
+		summarizeBy: none
+		sourceColumn: category_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_length
+		dataType: int64
+		formatString: 0
+		lineageTag: 48698c92-7a65-4044-b494-334f92ce9c06
+		summarizeBy: none
+		sourceColumn: name_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column description_length
+		dataType: int64
+		formatString: 0
+		lineageTag: 916aa457-25d4-4c91-811e-38dc51df7573
+		summarizeBy: none
+		sourceColumn: description_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column photos_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 08828f2d-3d51-488a-906d-5c965d925965
+		summarizeBy: none
+		sourceColumn: photos_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_g
+		dataType: int64
+		formatString: 0
+		lineageTag: cedfa283-236d-4e0f-adba-545cbccca4f4
+		summarizeBy: none
+		sourceColumn: weight_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column length_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 2afac87d-289d-4b20-bafa-a76ec108fe5a
+		summarizeBy: none
+		sourceColumn: length_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column height_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d24f968-37b8-41bf-b263-57f2ac01db00
+		summarizeBy: none
+		sourceColumn: height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column width_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: e5122f98-1e22-4b7c-9d88-0a6132b0cad0
+		summarizeBy: none
+		sourceColumn: width_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_missing
+		dataType: int64
+		formatString: 0
+		lineageTag: 32af1b0e-ad83-42ec-8df9-5e8936750d4d
+		summarizeBy: none
+		sourceColumn: category_missing
+
+		annotation SummarizationSetBy = Automatic
+
+	column translation_missing
+		dataType: int64
+		formatString: 0
+		lineageTag: 27ae1d40-e008-49f3-99f2-afbb4d2dea35
+		summarizeBy: none
+		sourceColumn: translation_missing
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"product_id", type text}, {"category_pt", type text}, {"category_en", type text},
+				        {"name_length", Int64.Type}, {"description_length", Int64.Type}, {"photos_qty", Int64.Type}, {"weight_g", Int64.Type}, {"length_cm", Int64.Type},
+				        {"height_cm", Int64.Type}, {"width_cm", Int64.Type}, {"category_missing", Int64.Type}, {"translation_missing", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

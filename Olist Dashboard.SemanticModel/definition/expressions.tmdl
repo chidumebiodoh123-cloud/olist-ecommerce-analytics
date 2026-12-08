@@ -1,0 +1,7 @@
+expression DataFolder = "C:\Users\Bob\Documents\DA\OList project\olist-ecommerce-full-stack\olist-ecommerce-full-stack\data\Clean\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2041b781-82c6-40bd-8163-1bc84140620d
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

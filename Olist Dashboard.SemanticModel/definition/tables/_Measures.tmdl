@@ -1,0 +1,160 @@
+table _Measures
+	lineageTag: a9fed097-de0f-4a2c-95ce-f63bac65e147
+
+	measure 'Revenue Orders' = CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_revenue_order] = 1 )
+		formatString: 0
+		lineageTag: d6216ece-b810-4158-8ac3-2ad8a61b23e1
+
+	measure Revenue = CALCULATE ( SUM ( fact_orders[items_value] ), fact_orders[is_revenue_order] = 1 )
+		formatString: 0.00
+		lineageTag: 68abb52d-abe2-41e1-ada5-9a91f1aff2c9
+
+	measure Freight = CALCULATE ( SUM ( fact_orders[freight_value] ), fact_orders[is_revenue_order] = 1 )
+		formatString: 0.00
+		lineageTag: fef69091-283b-4097-821c-5ea0363b4eaf
+
+	measure Customers = CALCULATE ( DISTINCTCOUNT ( fact_orders[customer_unique_id] ), fact_orders[is_revenue_order] = 1 )
+		formatString: 0
+		lineageTag: 3b741869-1611-4776-9dce-2cc5f87033f3
+
+	measure 'Average Order Value' = DIVIDE ( [Revenue], [Revenue Orders] )
+		formatString: 0.00
+		lineageTag: e761eb72-95b3-4a08-bfc9-f74ad53272f4
+
+	measure 'Freight % of Gross' = DIVIDE ( [Freight], [Revenue] + [Freight] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0744c4a4-b98e-47ae-a829-c40c254a820b
+
+	measure 'Item Revenue' = ```
+			CALCULATE ( SUM ( fact_order_items[price] ), fact_orders[is_revenue_order] = 1 )
+			
+			```
+		lineageTag: c039b35b-80f6-4c5a-b9b9-c80a75bf61a2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Items per Order' =
+			
+			DIVIDE ( CALCULATE ( COUNTROWS ( fact_order_items ), fact_orders[is_revenue_order] = 1 ), [Revenue Orders] )
+		lineageTag: 105c2d6f-9af8-48ab-a9ba-07dbdc7eb503
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Category Share %' = DIVIDE ( [Item Revenue], CALCULATE ( [Item Revenue], REMOVEFILTERS ( dim_product ) ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4547cb6e-952d-4880-8e86-12a697056ffc
+
+	measure 'Cancellation Rate' =
+			
+			DIVIDE ( CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[order_status] = "canceled" ), COUNTROWS ( fact_orders ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a8302ee8-8fc9-487d-8917-304c121b4792
+
+	measure 'Avg Delivery Days' =
+			
+			CALCULATE ( AVERAGE ( fact_orders[delivery_days] ), fact_orders[delivery_valid] = 1, fact_orders[is_revenue_order] = 1 )
+		lineageTag: 623326f3-3029-49e5-92f2-38f35086687b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On-Time Rate' =
+			
+			1 - CALCULATE ( AVERAGE ( fact_orders[is_late] ), fact_orders[delivery_valid] = 1, fact_orders[is_revenue_order] = 1 )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ff7f6cf6-67f0-489a-b0bb-88343d6d87b7
+
+	measure 'Avg Review Score' = CALCULATE ( AVERAGE ( fact_orders[review_score] ), fact_orders[is_revenue_order] = 1 )
+		lineageTag: d5e52454-50f4-4e40-a66b-ddb9e4722a6c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% 1-2 Star' =
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_revenue_order] = 1, fact_orders[review_score] >= 1, fact_orders[review_score] <= 2 ),
+			    CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_revenue_order] = 1, fact_orders[review_score] >= 1 )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 89acb94f-67df-4995-82e2-7ce0bcbd789f
+
+	measure 'Repeat Customer Rate' =
+			
+			VAR Buyers =
+			    CALCULATETABLE ( VALUES ( fact_orders[customer_unique_id] ), fact_orders[is_revenue_order] = 1 )
+			VAR WithOrders =
+			    ADDCOLUMNS ( Buyers, "@Orders", CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_revenue_order] = 1 ) )
+			RETURN
+			    DIVIDE ( COUNTROWS ( FILTER ( WithOrders, [@Orders] > 1 ) ), COUNTROWS ( WithOrders ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 036cf772-cd5b-48d0-85eb-ad9cd57f5130
+
+	measure 'Revenue Prev Month' = CALCULATE ( [Revenue], DATEADD ( dim_date[full_date], -1, MONTH ) )
+		lineageTag: 335adf4b-615f-4b22-8207-2b81b98dfb01
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue MoM %' = ```
+			DIVIDE ( [Revenue] - [Revenue Prev Month], [Revenue Prev Month] )
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: dafc8c5c-162b-486b-b632-e0d3f6846759
+
+	measure 'Revenue Prev Year' = ```
+			CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[full_date] ) )
+			
+			```
+		lineageTag: cbb07958-1168-4f62-97fe-18158021e973
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue YoY %' = ```
+			DIVIDE ( [Revenue] - [Revenue Prev Year], [Revenue Prev Year] )
+			
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2055588f-a4da-472b-8882-e6a4cbfd481a
+
+	measure 'Revenue YTD' = ```
+			TOTALYTD ( [Revenue], dim_date[full_date] )
+			
+			```
+		lineageTag: 649888b6-163c-490e-a751-dfcdbd3bd6b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late Delivery Rate' = ```
+			1 - [On-Time Rate]
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ce453440-0c7e-41a6-beb6-f0093f30e6fd
+
+	measure 'Orders Delivered Valid' = ```
+			
+			CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[delivery_valid] = 1, fact_orders[is_revenue_order] = 1 )
+			
+			```
+		formatString: 0
+		lineageTag: 34ef32bb-f3a0-4cdd-a32e-934fb050cfcf
+
+	column Column1
+		dataType: string
+		lineageTag: 25fd709b-35b8-444f-9b42-84a2a1b27ce5
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

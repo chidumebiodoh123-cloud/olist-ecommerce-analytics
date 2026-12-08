@@ -1,0 +1,154 @@
+{
+ "raw_md5": {
+  "olist_orders_dataset.csv": "8bd60e55c1ca229d9f70b62f3e72f22c",
+  "olist_order_items_dataset.csv": "f4fa76976662e9cba0633f9e49ed2645",
+  "olist_order_payments_dataset.csv": "75ce0c041d18e5f250c5cea9a8042944",
+  "olist_order_reviews_dataset_1.csv": "914066be00d2db0c3d857f071cff1688",
+  "olist_customers_dataset.csv": "8a2c4244856aab4bde3b8ed81f8ca251",
+  "olist_products_dataset.csv": "e935401104a3669223b83c9a01fdf5ca",
+  "olist_sellers_dataset.csv": "5b22c02facdf842d6c0aea36e1849018",
+  "product_category_name_translation.csv": "4196d142e8f2b9697521fc50c97f626b"
+ },
+ "raw_rows": {
+  "orders": 99441,
+  "items": 112650,
+  "pay": 103886,
+  "rev": 99224,
+  "cust": 99441,
+  "prod": 32951,
+  "sell": 3095,
+  "tr": 71
+ },
+ "loaded_rows": {
+  "dim_date": 852,
+  "dim_customer": 96096,
+  "dim_product": 32951,
+  "dim_seller": 3095,
+  "fact_orders": 99441,
+  "fact_order_items": 112650,
+  "fact_payments": 103886,
+  "fact_reviews": 99224
+ },
+ "log": [
+  {
+   "LogID": "CL-01",
+   "Issue": "customer_id is per order; one person can have several ids",
+   "Table": "customers",
+   "Records": 2997,
+   "Action": "Built dim_customer keyed on customer_unique_id (location from the most recent order); fact_orders carries both ids.",
+   "Rationale": "Repeat-customer and customer-count KPIs are wrong if customer_id is used."
+  },
+  {
+   "LogID": "CL-02",
+   "Issue": "Customers whose orders list more than one state",
+   "Table": "customers",
+   "Records": 39,
+   "Action": "Kept the most recent order location for dim_customer; orders keep their own customer_id.",
+   "Rationale": "A person who moved or used another address would otherwise be double counted."
+  },
+  {
+   "LogID": "CL-03",
+   "Issue": "Misspelled source columns 'lenght'",
+   "Table": "products",
+   "Records": 2,
+   "Action": "Renamed to name_length / description_length.",
+   "Rationale": "Typos propagate into every downstream report."
+  },
+  {
+   "LogID": "CL-04",
+   "Issue": "Products without a category",
+   "Table": "products",
+   "Records": 610,
+   "Action": "Category set to 'unknown' (flag category_missing).",
+   "Rationale": "Kept: these products still have sales."
+  },
+  {
+   "LogID": "CL-05",
+   "Issue": "Categories missing from the translation file",
+   "Table": "products",
+   "Records": 13,
+   "Action": "English name = Portuguese name (flag translation_missing).",
+   "Rationale": "Categories: ['pc_gamer', 'portateis_cozinha_e_preparadores_de_alimentos']"
+  },
+  {
+   "LogID": "CL-06",
+   "Issue": "Messy seller city values (state suffix such as \"city/sp\", postcode in the city field)",
+   "Table": "sellers",
+   "Records": 16,
+   "Action": "Kept text before '/'; all-digit values -> 'unknown'. Raw value kept in seller_city_raw.",
+   "Rationale": "Abbreviations such as \"sbc\" cannot be resolved without assumptions, so they are not expanded."
+  },
+  {
+   "LogID": "CL-07",
+   "Issue": "review_id is not unique (same id attached to several orders)",
+   "Table": "reviews",
+   "Records": 814,
+   "Action": "Primary key = (review_id, order_id). No rows removed.",
+   "Rationale": "Treating review_id as unique would drop valid reviews."
+  },
+  {
+   "LogID": "CL-08",
+   "Issue": "Orders with more than one review",
+   "Table": "reviews",
+   "Records": 547,
+   "Action": "Order-level review_score = most recent review (answer timestamp, then creation date). Assumption.",
+   "Rationale": "One score per order avoids double counting; alternative is the average, which would change the KPI slightly."
+  },
+  {
+   "LogID": "CL-09",
+   "Issue": "Orders with no review",
+   "Table": "orders",
+   "Records": 768,
+   "Action": "review_score left NULL (not zero).",
+   "Rationale": "Missing is not the same as a bad score."
+  },
+  {
+   "LogID": "CL-10",
+   "Issue": "Orders with no items (cancelled / unavailable / created)",
+   "Table": "orders",
+   "Records": 775,
+   "Action": "Kept; has_items = 0 and is_revenue_order = 0.",
+   "Rationale": "Excluded from revenue; still counted in cancellation analysis."
+  },
+  {
+   "LogID": "CL-11",
+   "Issue": "Cancelled/unavailable orders that do have items",
+   "Table": "orders",
+   "Records": 467,
+   "Action": "is_revenue_order = 0.",
+   "Rationale": "Not realised revenue."
+  },
+  {
+   "LogID": "CL-12",
+   "Issue": "Date-logic errors (carrier pickup before purchase, or customer delivery before pickup)",
+   "Table": "orders",
+   "Records": 189,
+   "Action": "Flagged date_logic_issue; excluded from delivery-time and on-time KPIs; otherwise kept.",
+   "Rationale": "Timestamps are untrustworthy for these orders."
+  },
+  {
+   "LogID": "CL-13",
+   "Issue": "Orders marked 'delivered' with no delivery date",
+   "Table": "orders",
+   "Records": 8,
+   "Action": "delivery_valid = 0.",
+   "Rationale": "Cannot compute delivery time."
+  },
+  {
+   "LogID": "CL-14",
+   "Issue": "Payments differ from items + freight",
+   "Table": "payments",
+   "Records": 0,
+   "Action": "Reported only. Payments are never joined to items; they are aggregated to order level (fact_orders.payment_total).",
+   "Rationale": "Joining order_items to order_payments multiplies rows for multi-payment and multi-item orders and inflates revenue."
+  },
+  {
+   "LogID": "CL-15",
+   "Issue": "Sparse first months and near-empty last two months",
+   "Table": "orders",
+   "Records": 349,
+   "Action": "dim_date.in_trend_window = 1 for Jan 2017 to Aug 2018; all orders are kept.",
+   "Rationale": "Only 4 orders in Sep 2016, none in Nov 2016 and 20 in Sep to Oct 2018: month-on-month comparisons would mislead."
+  }
+ ]
+}

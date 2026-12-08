@@ -1,0 +1,16 @@
+{
+  "name": "Olist Portfolio",
+  "dataColors": ["#1F3864", "#2A9D8F", "#E76F51", "#8D99AE", "#F4A261", "#264653", "#6C757D", "#C0392B"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2937",
+  "tableAccent": "#1F3864",
+  "good": "#2A9D8F",
+  "bad": "#C0392B",
+  "neutral": "#8D99AE",
+  "textClasses": {
+    "title": { "fontSize": 14, "fontFace": "Segoe UI Semibold", "color": "#1F2937" },
+    "label": { "fontSize": 10, "fontFace": "Segoe UI", "color": "#4B5563" },
+    "callout": { "fontSize": 28, "fontFace": "Segoe UI Semibold", "color": "#1F3864" }
+  },
+  "visualStyles": { "*": { "*": { "title": [{ "show": true, "fontSize": 12 }], "border": [{ "show": false }] } } }
+}

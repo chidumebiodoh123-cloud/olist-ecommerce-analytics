@@ -1,0 +1,4 @@
+bucket,orders,avg_score,pct_1_or_2_stars
+On time or early,89258,4.291,9.26
+Late 1-7 days,3598,2.714,49.39
+Late more than 7 days,2781,1.696,79.29

@@ -1,0 +1,28 @@
+{
+ "Revenue (all dates, no slicers)": 13494400.74,
+ "Revenue Orders": 98199,
+ "Customers": 94983,
+ "Freight": 2241126.29,
+ "Average Order Value": 137.42,
+ "Freight % of Gross (as %)": 14.24,
+ "Items per Order": 1.142,
+ "Cancellation Rate (as %)": 0.63,
+ "Avg Delivery Days": 12.57,
+ "On-Time Rate (as %)": 93.22,
+ "Avg Review Score": 4.116,
+ "% 1-2 Star (as %)": 13.87,
+ "Repeat Customer Rate (as %)": 3.04,
+ "Avg score, on time or early": 4.291,
+ "Avg score, late 1-7 days": 2.714,
+ "Avg score, late more than 7 days": 1.696,
+ "Item Revenue (must equal Revenue)": 13494400.74,
+ "Top category by Item Revenue": {
+  "category": "health_beauty",
+  "item_revenue": 1255695.13,
+  "share_pct": 9.31
+ },
+ "Revenue Nov 2017 (month filter)": 1003862.14,
+ "Revenue Jan 2017 to Aug 2018 (trend window filter)": 13449529.68,
+ "MoM % Nov 2017": 52.06,
+ "Revenue, state SP": 5165781.7
+}

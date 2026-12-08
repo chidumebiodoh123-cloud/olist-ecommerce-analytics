@@ -1,0 +1,68 @@
+relationship cb798f53-ce3e-458c-b006-554000b72dbc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.purchase_ts
+	toColumn: LocalDateTable_6e7036d1-455f-4898-9775-a27a8daddf35.Date
+
+relationship a926ea27-8bee-4633-9d3f-1c2f9ab0edb4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.approved_ts
+	toColumn: LocalDateTable_f3936b3d-4a85-4a65-af86-a22a466beeeb.Date
+
+relationship 7ab256f6-da3a-4d40-aa4d-ca04d21ad9d3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.carrier_ts
+	toColumn: LocalDateTable_cae0a945-3249-48cf-b263-78b6481852fb.Date
+
+relationship 3818f36d-4ebc-4b81-99bc-e671109bb635
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.delivered_ts
+	toColumn: LocalDateTable_64c53781-557d-49c9-bf9a-a54db9159229.Date
+
+relationship 271509da-adbe-4065-af55-2a4d856f3a60
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.estimated_ts
+	toColumn: LocalDateTable_a5ddae64-a81f-4ef6-861d-f0a595b3ca0a.Date
+
+relationship 500ec715-c693-46cb-b232-91e67f7d624c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_order_items.shipping_limit_ts
+	toColumn: LocalDateTable_728b3899-c025-4d0f-b547-b3fccde9e9f4.Date
+
+relationship f7098b4d-76ad-44a9-8ad5-19dccacbfe4c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_reviews.creation_date
+	toColumn: LocalDateTable_4c8d87ac-0656-42b8-9507-b14397c4cf21.Date
+
+relationship eb18f995-e138-4d0a-a238-56752142d338
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_reviews.answer_ts
+	toColumn: LocalDateTable_62d5dbc5-e4ed-4d1a-b5ed-e09e35108a45.Date
+
+relationship AutoDetected_ec5dd4c3-c915-40da-b8ba-5baeb6d5ef74
+	fromColumn: fact_order_items.product_id
+	toColumn: dim_product.product_id
+
+relationship 85f9f063-c968-c9c7-b2f7-d3825de14e1e
+	fromColumn: fact_orders.purchase_date_key
+	toColumn: dim_date.date_key
+
+relationship c2d2449e-1d61-56bd-9825-6412fb91147a
+	fromColumn: fact_orders.customer_unique_id
+	toColumn: dim_customer.customer_unique_id
+
+relationship 0124fec5-9b5a-aa77-87ab-17efa58e22b1
+	fromColumn: fact_order_items.order_id
+	toColumn: fact_orders.order_id
+
+relationship d8133971-4b0a-8ae1-6163-cbf807e27cc0
+	fromColumn: fact_payments.order_id
+	toColumn: fact_orders.order_id
+
+relationship 3ef9324b-e76c-f252-7000-c5852d683a82
+	fromColumn: fact_reviews.order_id
+	toColumn: fact_orders.order_id
+
+relationship 935c98c0-f975-d10c-5000-4a5f95b9a95a
+	fromColumn: fact_order_items.seller_id
+	toColumn: dim_seller.seller_id
+

@@ -1,0 +1,270 @@
+table fact_orders
+	lineageTag: cc2e9b5f-1f59-4f7a-8942-e490a7b3853e
+
+	column order_id
+		dataType: string
+		lineageTag: 93b066d5-17df-48fd-bb0e-2cb523bfc6dd
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 4132b590-f77c-4d52-98a1-2d3fb64a10dc
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: d2bc7475-ca68-4fac-81f3-bc6913355735
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 9dab6ab6-57ee-4079-986a-ee279af82e17
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 858342b7-55f0-429b-bf06-b0134f5b6cca
+		summarizeBy: none
+		sourceColumn: purchase_ts
+
+		variation Variation
+			isDefault
+			relationship: cb798f53-ce3e-458c-b006-554000b72dbc
+			defaultHierarchy: LocalDateTable_6e7036d1-455f-4898-9775-a27a8daddf35.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column approved_ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c59d0387-dc09-4ef8-9a09-069f9ecc369d
+		summarizeBy: none
+		sourceColumn: approved_ts
+
+		variation Variation
+			isDefault
+			relationship: a926ea27-8bee-4633-9d3f-1c2f9ab0edb4
+			defaultHierarchy: LocalDateTable_f3936b3d-4a85-4a65-af86-a22a466beeeb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 731c1e3c-156c-4ecb-a86b-790f5000fd93
+		summarizeBy: none
+		sourceColumn: carrier_ts
+
+		variation Variation
+			isDefault
+			relationship: 7ab256f6-da3a-4d40-aa4d-ca04d21ad9d3
+			defaultHierarchy: LocalDateTable_cae0a945-3249-48cf-b263-78b6481852fb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4d444259-8946-4ab7-aa35-f273a339ce11
+		summarizeBy: none
+		sourceColumn: delivered_ts
+
+		variation Variation
+			isDefault
+			relationship: 3818f36d-4ebc-4b81-99bc-e671109bb635
+			defaultHierarchy: LocalDateTable_64c53781-557d-49c9-bf9a-a54db9159229.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_ts
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2f3fb247-17ad-45d5-a5e6-a9616460235f
+		summarizeBy: none
+		sourceColumn: estimated_ts
+
+		variation Variation
+			isDefault
+			relationship: 271509da-adbe-4065-af55-2a4d856f3a60
+			defaultHierarchy: LocalDateTable_a5ddae64-a81f-4ef6-861d-f0a595b3ca0a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: bf252426-c7d7-4fc1-82e7-0a84d5ea0ba4
+		summarizeBy: none
+		sourceColumn: purchase_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_items
+		dataType: int64
+		formatString: 0
+		lineageTag: f49a5df6-dc32-479e-b9e2-f5dc71635b88
+		summarizeBy: sum
+		sourceColumn: has_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_revenue_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 973200e5-6e8b-442c-9e1f-a080aba127fd
+		summarizeBy: sum
+		sourceColumn: is_revenue_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column items_value
+		dataType: double
+		lineageTag: cff6a56a-36db-4a40-bb9b-93fe681d9ae7
+		summarizeBy: sum
+		sourceColumn: items_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: 6fe2fccb-baeb-4b7c-8ff0-74848af7a76f
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_total
+		dataType: double
+		lineageTag: 9f5ef761-66df-4219-ab23-c30e8aa18b4b
+		summarizeBy: sum
+		sourceColumn: payment_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_payments
+		dataType: int64
+		formatString: 0
+		lineageTag: 756e90f2-decd-44f6-999d-d6a09460d1b4
+		summarizeBy: sum
+		sourceColumn: n_payments
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_logic_issue
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ce69349-fe4b-4c82-a192-b2f793a06f44
+		summarizeBy: sum
+		sourceColumn: date_logic_issue
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_valid
+		dataType: int64
+		formatString: 0
+		lineageTag: baf71fca-ad49-42cc-87c6-86a6ead00c94
+		summarizeBy: sum
+		sourceColumn: delivery_valid
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: double
+		lineageTag: 6fe96799-6c0c-46b6-a302-d501c25a995e
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_late
+		dataType: int64
+		formatString: 0
+		lineageTag: 35cc89a1-dbf5-4ca9-a217-381faa80404e
+		summarizeBy: sum
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_late
+		dataType: int64
+		formatString: 0
+		lineageTag: c7593859-7641-4334-9395-25270eb2a066
+		summarizeBy: sum
+		sourceColumn: days_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_bucket
+		dataType: string
+		lineageTag: eaae350e-e00e-4506-8d85-ed23d81f78fd
+		summarizeBy: none
+		sourceColumn: delivery_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: fe9d4319-d484-4cd7-8610-87ac2f192a1f
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_reviews
+		dataType: int64
+		formatString: 0
+		lineageTag: 81a270ff-5433-408c-b9d1-73c220d43842
+		summarizeBy: sum
+		sourceColumn: n_reviews
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bucket Order' = SWITCH ( fact_orders[delivery_bucket], "On time or early", 1, "Late 1-7 days", 2, "Late more than 7 days", 3 )
+		formatString: 0
+		lineageTag: 224444b9-4079-442b-89f0-40a5f0e85473
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"order_id", type text}, {"customer_id", type text}, {"customer_unique_id", type text}, {"order_status", type text},
+				        {"purchase_ts", type datetime}, {"approved_ts", type datetime}, {"carrier_ts", type datetime}, {"delivered_ts", type datetime}, {"estimated_ts", type datetime},
+				        {"purchase_date_key", Int64.Type}, {"has_items", Int64.Type}, {"is_revenue_order", Int64.Type},
+				        {"items_value", type number}, {"freight_value", type number}, {"payment_total", type number}, {"n_payments", Int64.Type},
+				        {"date_logic_issue", Int64.Type}, {"delivery_valid", Int64.Type}, {"delivery_days", type number}, {"is_late", Int64.Type},
+				        {"days_late", Int64.Type}, {"delivery_bucket", type text}, {"review_score", Int64.Type}, {"n_reviews", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
